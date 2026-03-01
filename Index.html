@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Prudence Club 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FF6BAE;
+    --hot-pink: #FF1493;
+    --blush: #FFD6E8;
+    --cream: #FFF5F9;
+    --deep-pink: #C2185B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  /* ===== FLOATING BUBBLES BG ===== */
+  .bubbles-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .bubble {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.5), rgba(255,107,174,0.15));
+    border: 1px solid rgba(255,107,174,0.2);
+    animation: floatBubble linear infinite;
+  }
+
+  @keyframes floatBubble {
+    0% { transform: translateY(110vh) scale(0.8); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+  }
+
+  /* ===== HOME PAGE ===== */
+  #home {
+    background: linear-gradient(135deg, #FFB3D9 0%, #FF87C3 30%, #FF6BAE 60%, #FF4499 100%);
+    position: relative;
+  }
+
+  .home-content {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 2rem; padding: 2rem;
+  }
+
+  .club-name {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: white;
+    text-shadow: 3px 3px 0 #C2185B, 5px 5px 0 rgba(0,0,0,0.1);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: bounceIn 0.8s cubic-bezier(0.68,-0.55,0.27,1.55);
+  }
+
+  @keyframes bounceIn {
+    0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+
+  /* ===== WELCOME TEXT WITH BLINKING W EYES ===== */
+  .welcome-wrapper {
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(3rem, 10vw, 7rem);
+    color: white;
+    text-shadow: 4px 4px 0 #C2185B, 7px 7px 0 rgba(0,0,0,0.15);
+    animation: bounceIn 1s cubic-bezier(0.68,-0.55,0.27,1.55) 0.3s both;
+    line-height: 1;
+    position: relative;
+  }
+
+  .w-eyes-wrap {
+    position: relative; display: inline-block;
+  }
+
+  .w-letter {
+    display: inline-block;
+    position: relative;
+  }
+
+  .eye-on-w {
+    position: absolute;
+    width: clamp(14px, 2.5vw, 26px);
+    height: clamp(14px, 2.5vw, 26px);
+    background: white;
+    border-radius: 50%;
+    border: 2px solid #C2185B;
+    overflow: hidden;
+    top: 5%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .eye-left { left: 2%; }
+  .eye-right { right: 2%; }
+
+  .pupil {
+    width: 45%; height: 45%;
+    background: #333;
+    border-radius: 50%;
+    position: relative;
+    transition: transform 0.1s ease;
+  }
+  .pupil::after {
+    content: '';
+    width: 30%; height: 30%;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 15%; right: 15%;
+  }
+
+  .eyelid {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 0;
+    background: #FF6BAE;
+    border-radius: 0 0 50% 50%;
+    animation: blink 4s infinite;
+  }
+
+  @keyframes blink {
+    0%, 45%, 55%, 100% { height: 0; }
+    48%, 52% { height: 100%; }
+  }
+
+  .welcome-rest {
+    display: inline-block;
+  }
+
+  /* ===== HOME BUTTONS ===== */
+  .home-buttons {
+    display: flex; flex-direction: column; align-items: center; gap: 1.2rem;
+    width: 100%; max-width: 400px;
+  }
+
+  .main-btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    padding: 1rem 2.5rem;
+    border: none; border-radius: 50px;
+    cursor: pointer;
+    width: 100%;
+    position: relative; overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.68,-0.55,0.27,1.55);
+    box-shadow: 0 6px 0 rgba(0,0,0,0.15), 0 8px 20px rgba(0,0,0,0.15);
+    text-decoration: none; display: block; text-align: center;
+  }
+
+  .main-btn:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 0 rgba(0,0,0,0.12), 0 14px 30px rgba(0,0,0,0.2);
+  }
+  .main-btn:active {
+    transform: translateY(2px) scale(0.97);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+  }
+
+  .btn-monthly { background: white; color: var(--hot-pink); }
+  .btn-members { background: #FF1493; color: white; }
+  .btn-discord { background: #5865F2; color: white; }
+
+  .btn-icon { font-size: 1.5rem; margin-right: 0.5rem; }
+
+  /* Ripple effect */
+  .main-btn::after {
+    content: ''; position: absolute;
+    width: 0; height: 0;
+    background: rgba(255,255,255,0.35);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s, opacity 0.6s;
+    opacity: 0;
+  }
+  .main-btn:active::after {
+    width: 400px; height: 400px; opacity: 0;
+  }
+
+  /* ===== DECORATIVE FLOWERS ===== */
+  .deco {
+    position: absolute; font-size: 2rem;
+    animation: spin 8s linear infinite;
+    opacity: 0.6;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ===== BACK BUTTON ===== */
+  .back-btn {
+    font-family: 'Fredoka One', cursive;
+    background: rgba(255,255,255,0.3);
+    border: 2px solid rgba(255,255,255,0.6);
+    color: white; padding: 0.5rem 1.5rem;
+    border-radius: 50px; cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s; margin-bottom: 1.5rem;
+    backdrop-filter: blur(10px);
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.5); transform: scale(1.05); }
+
+  .page-header {
+    text-align: center; color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ===== MONTHLY PAGE ===== */
+  #monthly {
+    background: linear-gradient(135deg, #FFB3D9, #FF87C3, #FF6BAE);
+    padding: 2rem;
+  }
+
+  .monthly-inner { position: relative; z-index: 1; width: 100%; max-width: 500px; text-align: center; }
+
+  .dropdown-wrap { position: relative; margin: 1.5rem 0; }
+
+  .month-select {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    padding: 1rem 2rem; width: 100%;
+    border-radius: 50px; border: 3px solid white;
+    background: white; color: var(--hot-pink);
+    cursor: pointer; appearance: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    outline: none;
+  }
+
+  .dropdown-arrow {
+    position: absolute; right: 1.5rem; top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem; pointer-events: none;
+  }
+
+  .ppg-message {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+    border-radius: 24px; padding: 2rem;
+    border: 2px solid rgba(255,255,255,0.4);
+    margin-top: 1rem;
+  }
+
+  .ppg-container { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+
+  /* Powerpuff Girl SVG CSS art */
+  .ppg-girl {
+    width: 140px; height: 140px; position: relative;
+    animation: ppgFloat 3s ease-in-out infinite;
+  }
+  @keyframes ppgFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* Chat bubble */
+  .chat-bubble {
+    background: white; border-radius: 20px;
+    padding: 0.8rem 1.2rem;
+    font-family: 'Fredoka One', cursive;
+    color: var(--hot-pink); font-size: 1rem;
+    position: relative; text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    animation: wiggle 2s ease-in-out infinite;
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+  .chat-bubble::after {
+    content: '';
+    position: absolute; bottom: -12px; left: 50%;
+    transform: translateX(-50%);
+    border: 8px solid transparent;
+    border-top-color: white;
+    border-bottom: 0;
+  }
+
+  .question-marks {
+    font-size: 1.5rem; letter-spacing: 4px;
+    display: block; margin-top: 4px;
+  }
+
+  /* ===== MEMBERS PAGE ===== */
+  #members {
+    background: linear-gradient(135deg, #FFB3D9, #FF87C3, #FF6BAE);
+    padding: 2rem;
+  }
+
+  .members-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1.2rem; width: 100%; max-width: 600px; z-index: 1; position: relative;
+  }
+
+  .member-card {
+    background: white; border-radius: 20px; padding: 1.5rem 1rem;
+    text-align: center; cursor: pointer; border: 3px solid transparent;
+    transition: all 0.3s cubic-bezier(0.68,-0.55,0.27,1.55);
+    box-shadow: 0 6px 0 rgba(0,0,0,0.1);
+  }
+  .member-card:hover {
+    transform: translateY(-6px) rotate(-2deg) scale(1.05);
+    border-color: var(--hot-pink);
+    box-shadow: 0 12px 0 rgba(0,0,0,0.08);
+  }
+  .member-avatar { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .member-name {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem; color: var(--deep-pink);
+  }
+
+  /* ===== MEMBER STATION PAGES ===== */
+  .member-station {
+    min-height: 100vh; padding: 2rem;
+    display: none; flex-direction: column; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .member-station.active { display: flex; }
+
+  .station-inner {
+    position: relative; z-index: 2;
+    width: 100%; max-width: 700px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(15px);
+    border-radius: 30px; padding: 2rem;
+    border: 2px solid rgba(255,255,255,0.4);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+  }
+
+  .station-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem; text-align: center;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+  }
+
+  .section-block { margin-bottom: 1.5rem; }
+
+  .section-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem; margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .clickable-list { list-style: none; }
+  .clickable-list li {
+    display: inline-block; margin: 0.3rem;
+  }
+
+  .list-tag {
+    background: rgba(255,255,255,0.7);
+    border: 2px solid currentColor;
+    border-radius: 50px;
+    padding: 0.4rem 1rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700; font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: inline-block;
+  }
+  .list-tag:hover {
+    background: currentColor;
+    transform: scale(1.08) rotate(-1deg);
+  }
+  .list-tag:hover span { color: white; }
+  .list-tag span { transition: color 0.25s; }
+
+  /* ===== BLOB EYE TRACKER ===== */
+  .blob-tracker {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    width: 120px; height: 120px;
+    z-index: 10;
+  }
+
+  /* ===== YET TO SUBMIT ===== */
+  .yet-submit {
+    text-align: center; padding: 2rem;
+  }
+  .sleeping-cartoon { font-size: 5rem; animation: snooze 3s ease-in-out infinite; }
+  @keyframes snooze {
+    0%, 100% { transform: scale(1) rotate(-2deg); }
+    50% { transform: scale(1.05) rotate(2deg); }
+  }
+  .yet-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem; margin: 1rem 0;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+  }
+  .zzz {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem; letter-spacing: 3px;
+    animation: zzFloat 2s ease-in-out infinite;
+    display: inline-block;
+  }
+  @keyframes zzFloat {
+    0%, 100% { transform: translateY(0) rotate(-5deg); opacity: 1; }
+    50% { transform: translateY(-15px) rotate(5deg); opacity: 0.5; }
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: none; align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal-box {
+    background: white; border-radius: 24px;
+    padding: 2rem; max-width: 400px; width: 100%;
+    position: relative;
+    animation: popIn 0.3s cubic-bezier(0.68,-0.55,0.27,1.55);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+  }
+  @keyframes popIn {
+    from { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  .modal-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem; margin-bottom: 0.8rem;
+  }
+  .modal-desc {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem; line-height: 1.6; color: #555;
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; font-size: 1.5rem;
+    cursor: pointer; transition: transform 0.2s;
+  }
+  .modal-close:hover { transform: rotate(90deg) scale(1.2); }
+  .modal-emoji { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+  /* ===== DISCORD PAGE ===== */
+  #discord-confirm {
+    background: linear-gradient(135deg, #7289DA, #5865F2, #4752C4);
+  }
+
+  /* ===== STARS DECO ===== */
+  .stars-deco {
+    position: absolute; pointer-events: none; z-index: 0;
+    top: 0; left: 0; width: 100%; height: 100%; overflow: hidden;
+  }
+  .star-item {
+    position: absolute; font-size: 1.2rem;
+    animation: twinkle 3s ease-in-out infinite;
+    opacity: 0.4;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 0.7; transform: scale(1.2); }
+  }
+
+  /* === ONA THEME === */
+  #station-ona { background: linear-gradient(135deg, #FFF9C4, #FFF176, #FFEE58, #FFD54F); }
+  #station-ona .station-title { color: #6D4C00; }
+  #station-ona .section-label { color: #856400; }
+  #station-ona .list-tag { color: #856400; border-color: #856400; }
+
+  /* === MPUMI THEME === */
+  #station-mpumi { background: linear-gradient(135deg, #C8E6C9, #A5D6A7, #F8BBD9, #F48FB1); }
+  #station-mpumi .station-title { color: #1B5E20; }
+  #station-mpumi .section-label { color: #1B5E20; }
+  #station-mpumi .list-tag { color: #1B5E20; border-color: #1B5E20; }
+
+  /* === TEDDY THEME === */
+  #station-teddy { background: linear-gradient(135deg, #FFF9C4, #FFCC80, #FFAB91, #F48FB1); }
+  #station-teddy .station-title { color: #4A1010; }
+  #station-teddy .section-label { color: #6D2B00; }
+  #station-teddy .list-tag { color: #6D2B00; border-color: #6D2B00; }
+
+  /* === AMO THEME === */
+  #station-amo { background: linear-gradient(135deg, #FFB3D9, #FF87C3, #FF6BAE); }
+  #station-amo .yet-title, #station-amo .zzz { color: white; }
+
+  /* === ZUKI THEME === */
+  #station-zuki { background: linear-gradient(135deg, #B39DDB, #CE93D8, #F48FB1); }
+  #station-zuki .yet-title, #station-zuki .zzz { color: white; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 480px) {
+    .home-content { padding: 1.5rem 1rem; gap: 1.5rem; }
+    .station-inner { padding: 1.2rem; }
+    .blob-tracker { width: 80px; height: 80px; }
+  }
+
+  /* ===== CONFETTI PARTICLE ===== */
+  .confetti-piece {
+    position: fixed; width: 10px; height: 10px;
+    top: -10px; pointer-events: none; z-index: 9999;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    to { transform: translateY(110vh) rotate(720deg); }
+  }
+
+  /* Monthly select decoration */
+  .monthly-header-emoji { font-size: 3rem; animation: ppgFloat 2s ease-in-out infinite; }
+
+  /* Nav breadcrumb style */
+  .breadcrumb {
+    position: absolute; top: 1rem; left: 1rem; z-index: 10;
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING BUBBLES BG (shared) -->
+<div class="bubbles-bg" id="bubblesBg"></div>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="home" class="page active">
+  <div class="stars-deco" id="homeStars"></div>
+
+  <!-- Decorative elements -->
+  <span class="deco" style="top:5%;left:5%">🌸</span>
+  <span class="deco" style="top:8%;right:8%;animation-duration:12s">🌺</span>
+  <span class="deco" style="bottom:10%;left:8%;animation-duration:6s">✨</span>
+  <span class="deco" style="bottom:15%;right:5%;animation-duration:10s">🌷</span>
+
+  <div class="home-content">
+    <div class="club-name">✦ The Prudence Club ✦</div>
+
+    <!-- WELCOME WITH BLINKING W EYES -->
+    <div class="welcome-wrapper" id="welcomeText">
+      <span class="w-eyes-wrap">
+        <span class="eye-on-w eye-left" id="eyeL">
+          <div class="pupil" id="pupilL"></div>
+          <div class="eyelid"></div>
+        </span>
+        <span class="w-letter">W</span>
+        <span class="eye-on-w eye-right" id="eyeR">
+          <div class="pupil" id="pupilR"></div>
+          <div class="eyelid"></div>
+        </span>
+      </span><span class="welcome-rest">elcome</span>
+    </div>
+
+    <div class="home-buttons">
+      <button class="main-btn btn-monthly" onclick="showPage('monthly')">
+        <span class="btn-icon">📚</span> Monthly Reading
+      </button>
+      <button class="main-btn btn-members" onclick="showPage('members')">
+        <span class="btn-icon">🌸</span> Members' Station
+      </button>
+      <a href="https://discord.gg/rzQXDWfMk" target="_blank" class="main-btn btn-discord">
+        <span class="btn-icon">💬</span> Discord Library
+      </a>
+    </div>
+
+    <div style="color:rgba(255,255,255,0.7);font-size:0.85rem;font-family:'Fredoka One',cursive;letter-spacing:2px;">
+      A SMALL, INTIMATE BOOK CLUB 🌸
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MONTHLY PAGE ==================== -->
+<div id="monthly" class="page">
+  <div class="stars-deco" id="monthlyStars"></div>
+  <div class="monthly-inner">
+    <button class="back-btn" onclick="showPage('home')">← Back</button>
+    <div class="page-header">📖 Monthly Reading</div>
+    <p style="color:rgba(255,255,255,0.85);margin-bottom:1rem;font-weight:600;">Pick a Sunday to see what we're reading!</p>
+
+    <div class="dropdown-wrap">
+      <select class="month-select" id="monthSelect" onchange="showMonthlyMsg()">
+        <option value="">✨ Choose a Sunday... ✨</option>
+        <option value="jan">🌸 Sunday, 25 January 2026</option>
+        <option value="feb">🌸 Sunday, 22 February 2026</option>
+        <option value="mar">🌸 Sunday, 29 March 2026</option>
+        <option value="apr">🌸 Sunday, 26 April 2026</option>
+        <option value="may">🌸 Sunday, 31 May 2026</option>
+        <option value="jun">🌸 Sunday, 28 June 2026</option>
+        <option value="jul">🌸 Sunday, 26 July 2026</option>
+        <option value="aug">🌸 Sunday, 30 August 2026</option>
+        <option value="sep">🌸 Sunday, 27 September 2026</option>
+        <option value="oct">🌸 Sunday, 25 October 2026</option>
+        <option value="nov">🌸 Sunday, 29 November 2026</option>
+        <option value="dec">🌸 Sunday, 27 December 2026</option>
+      </select>
+      <span class="dropdown-arrow">🌸</span>
+    </div>
+
+    <div class="ppg-message" id="ppgMessage" style="display:none;">
+      <div class="ppg-container">
+        <!-- Powerpuff Girl - CSS/SVG Cartoon -->
+        <div class="ppg-girl">
+          <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+            <!-- Hair -->
+            <ellipse cx="70" cy="45" rx="48" ry="50" fill="#CC3399"/>
+            <!-- Hair highlights -->
+            <path d="M30 40 Q35 20 50 25 Q40 35 30 40Z" fill="#FF66CC"/>
+            <path d="M110 40 Q105 20 90 25 Q100 35 110 40Z" fill="#FF66CC"/>
+            <!-- Face -->
+            <ellipse cx="70" cy="72" rx="38" ry="36" fill="#FDDCBC"/>
+            <!-- Eyes (big cute PPG eyes) -->
+            <ellipse cx="55" cy="68" rx="14" ry="16" fill="white"/>
+            <ellipse cx="85" cy="68" rx="14" ry="16" fill="white"/>
+            <ellipse cx="57" cy="70" rx="9" ry="10" fill="#6633FF"/>
+            <ellipse cx="87" cy="70" rx="9" ry="10" fill="#6633FF"/>
+            <ellipse cx="56" cy="69" rx="5" ry="6" fill="black"/>
+            <ellipse cx="86" cy="69" rx="5" ry="6" fill="black"/>
+            <circle cx="58" cy="67" r="2.5" fill="white"/>
+            <circle cx="88" cy="67" r="2.5" fill="white"/>
+            <!-- Eyebrows -->
+            <path d="M45 57 Q55 53 65 56" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M75 56 Q85 53 95 57" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Nose -->
+            <ellipse cx="70" cy="80" rx="3" ry="2" fill="#E8A87C"/>
+            <!-- Smile -->
+            <path d="M58 90 Q70 100 82 90" stroke="#CC6633" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Dress top -->
+            <path d="M32 105 Q40 92 70 95 Q100 92 108 105 L110 140 L30 140Z" fill="#FF69B4"/>
+            <!-- Arms -->
+            <ellipse cx="22" cy="110" rx="12" ry="8" fill="#FDDCBC" transform="rotate(-20,22,110)"/>
+            <ellipse cx="118" cy="110" rx="12" ry="8" fill="#FDDCBC" transform="rotate(20,118,110)"/>
+            <!-- Dress detail -->
+            <path d="M50 95 L55 115" stroke="white" stroke-width="2" opacity="0.5"/>
+            <path d="M90 95 L85 115" stroke="white" stroke-width="2" opacity="0.5"/>
+          </svg>
+        </div>
+
+        <div class="chat-bubble" id="chatBubble1">
+          Not yet decided!
+          <span class="question-marks">❓ ❓ ❓</span>
+        </div>
+
+        <div class="chat-bubble" style="animation-delay:0.5s;background:#FFE4F0;margin-top:0.8rem;">
+          Check back soon bestie~ 💕
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MEMBERS PAGE ==================== -->
+<div id="members" class="page">
+  <div class="stars-deco" id="membersStars"></div>
+  <div style="position:relative;z-index:1;text-align:center;width:100%;max-width:600px;padding:1rem;">
+    <button class="back-btn" onclick="showPage('home')">← Back</button>
+    <div class="page-header">🌸 Members' Station</div>
+    <p style="color:rgba(255,255,255,0.85);margin-bottom:1.5rem;font-weight:600;">Choose a member to visit their library!</p>
+    <div class="members-grid">
+      <div class="member-card" onclick="showMember('ona')">
+        <div class="member-avatar">📚</div>
+        <div class="member-name">Ona</div>
+      </div>
+      <div class="member-card" onclick="showMember('mpumi')">
+        <div class="member-avatar">🌿</div>
+        <div class="member-name">Mpumi</div>
+      </div>
+      <div class="member-card" onclick="showMember('teddy')">
+        <div class="member-avatar">🌻</div>
+        <div class="member-name">Teddy</div>
+      </div>
+      <div class="member-card" onclick="showMember('amo')">
+        <div class="member-avatar">⭐</div>
+        <div class="member-name">Amo</div>
+      </div>
+      <div class="member-card" onclick="showMember('zuki')">
+        <div class="member-avatar">🌙</div>
+        <div class="member-name">Zuki</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ONA'S STATION ==================== -->
+<div id="station-ona" class="member-station">
+  <!-- Blob Eye Tracker -->
+  <svg class="blob-tracker" id="blob-ona" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M60,10 C85,8 105,25 108,50 C112,75 95,100 70,108 C45,116 18,100 12,75 C6,50 20,15 60,10Z"
+      fill="#FFD700" opacity="0.8">
+      <animate attributeName="d"
+        values="M60,10 C85,8 105,25 108,50 C112,75 95,100 70,108 C45,116 18,100 12,75 C6,50 20,15 60,10Z;
+                M65,12 C88,5 108,22 110,48 C114,74 98,102 72,110 C46,118 16,102 10,77 C4,52 22,17 65,12Z;
+                M60,10 C85,8 105,25 108,50 C112,75 95,100 70,108 C45,116 18,100 12,75 C6,50 20,15 60,10Z"
+        dur="4s" repeatCount="indefinite"/>
+    </path>
+    <!-- Eyes on blob -->
+    <ellipse cx="45" cy="52" rx="12" ry="13" fill="white" id="blob-ona-eye-l-white"/>
+    <ellipse cx="75" cy="52" rx="12" ry="13" fill="white" id="blob-ona-eye-r-white"/>
+    <circle cx="45" cy="52" r="7" fill="#333" id="blob-ona-pupil-l"/>
+    <circle cx="75" cy="52" r="7" fill="#333" id="blob-ona-pupil-r"/>
+    <circle cx="47" cy="50" r="2.5" fill="white" id="blob-ona-shine-l"/>
+    <circle cx="77" cy="50" r="2.5" fill="white" id="blob-ona-shine-r"/>
+    <!-- Smile -->
+    <path d="M48 72 Q60 80 72 72" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <div class="breadcrumb">
+    <button class="back-btn" onclick="showPage('members')">← Members</button>
+  </div>
+  <div class="station-inner" style="margin-top:2rem;">
+    <div class="station-title">📚 Ona's Library Station</div>
+
+    <div class="section-block">
+      <div class="section-label">✍️ Favourite Authors</div>
+      <ul class="clickable-list">
+        <li><button class="list-tag" onclick="openModal('Fred Khumalo','✍️','South African author known for richly detailed historical fiction exploring South Africa\'s turbulent past — from the Bambatha Rebellion to apartheid and beyond. A gifted storyteller who blends fact with narrative power.')"><span>Fred Khumalo</span></button></li>
+        <li><button class="list-tag" onclick="openModal('RF Kuang','✍️','Rebecca F. Kuang is a Chinese-American author celebrated for her dark, genre-defying fiction. Known for The Poppy War trilogy and Babel, she weaves colonial history, trauma, and magic into unflinching narratives.')"><span>RF Kuang</span></button></li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <div class="section-label">📖 Favourite Books</div>
+      <ul class="clickable-list">
+        <li><button class="list-tag" onclick="openModal('Wuthering Heights','📖','Emily Brontë\'s Gothic masterpiece set on the Yorkshire moors. A raw, passionate story of love, revenge, and obsession between Catherine Earnshaw and the brooding Heathcliff. One of literature\'s most haunting love stories.')"><span>Wuthering Heights</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Longest March','📖','Fred Khumalo\'s gripping historical novel set during the 1906 Bambatha Rebellion in colonial Natal. It follows a young man swept into the tides of resistance against British rule — a story of courage and sacrifice.')"><span>Longest March</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Homegoing','📖','Yaa Gyasi\'s stunning debut following eight generations of two Ghanaian half-sisters and their descendants — one sold into slavery, one who remained. A sweeping saga of identity, heritage, and the long shadow of history.')"><span>Homegoing</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Pathogenesis','📖','Jonathan Kennedy\'s fascinating work of popular history revealing how pathogens — bacteria, viruses, and parasites — have shaped civilisations, revolutions, and the modern world more than any army or empire.')"><span>Pathogenesis</span></button></li>
+        <li><button class="list-tag" onclick="openModal('The Traitor Baru Cormorant','📖','Seth Dickinson\'s brilliant, devastating fantasy about Baru Cormorant, an accountant determined to destroy the empire that colonised her homeland — from within. A story of power, sacrifice, and what we lose in the fight for freedom.')"><span>The Traitor Baru Cormorant</span></button></li>
+        <li><button class="list-tag" onclick="openModal('A Woman Is No Man','📖','Etaf Rum\'s powerful debut novel tracing three generations of Palestinian-American women navigating the suffocating constraints of their patriarchal community in Brooklyn. Quiet, devastating, and ultimately hopeful.')"><span>A Woman Is No Man</span></button></li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <div class="section-label">🎭 Favourite Genres</div>
+      <ul class="clickable-list">
+        <li><button class="list-tag" onclick="openModal('Fantasy','🎭','Fiction that builds entirely new worlds with magic systems, mythologies, and rules of its own. Fantasy allows writers to explore real human truths — power, identity, colonisation — through the lens of the impossible and the wondrous.')"><span>Fantasy</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Literary Fiction / Romance','🎭','Fiction that prizes language, character depth, and thematic complexity alongside emotional and romantic storytelling. The best literary romance makes you feel every heartbeat and every heartbreak with extraordinary precision.')"><span>Literary Fiction / Romance</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Science Books','🎭','Popular science writing that makes complex scientific ideas — from epidemiology to evolutionary biology — accessible and compelling. The best science books change how you see the world entirely.')"><span>Science Books</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Non-Fiction','🎭','Writing rooted in reality — history, memoir, journalism, essays. Non-fiction at its finest reads like the best novel while being absolutely, thrillingly true. A genre that demands truth-telling above all else.')"><span>Non-Fiction</span></button></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MPUMI'S STATION ==================== -->
+<div id="station-mpumi" class="member-station">
+  <!-- Blob Eye Tracker -->
+  <svg class="blob-tracker" id="blob-mpumi" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M58,8 C83,5 108,20 112,48 C116,76 98,105 72,112 C46,119 14,105 8,78 C2,51 18,12 58,8Z"
+      fill="#4CAF50" opacity="0.8">
+      <animate attributeName="d"
+        values="M58,8 C83,5 108,20 112,48 C116,76 98,105 72,112 C46,119 14,105 8,78 C2,51 18,12 58,8Z;
+                M62,10 C87,7 110,24 113,52 C116,78 100,107 74,114 C48,121 15,107 9,80 C3,53 22,13 62,10Z;
+                M58,8 C83,5 108,20 112,48 C116,76 98,105 72,112 C46,119 14,105 8,78 C2,51 18,12 58,8Z"
+        dur="5s" repeatCount="indefinite"/>
+    </path>
+    <ellipse cx="45" cy="55" rx="12" ry="13" fill="white"/>
+    <ellipse cx="75" cy="55" rx="12" ry="13" fill="white"/>
+    <circle cx="45" cy="55" r="7" fill="#1B5E20" id="blob-mpumi-pupil-l"/>
+    <circle cx="75" cy="55" r="7" fill="#1B5E20" id="blob-mpumi-pupil-r"/>
+    <circle cx="47" cy="53" r="2.5" fill="white"/>
+    <circle cx="77" cy="53" r="2.5" fill="white"/>
+    <path d="M50 74 Q60 82 70 74" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <div class="breadcrumb">
+    <button class="back-btn" onclick="showPage('members')">← Members</button>
+  </div>
+  <div class="station-inner" style="margin-top:2rem;">
+    <div class="station-title">🌿 Mpumi's Library Station</div>
+
+    <div class="section-block">
+      <div class="section-label">✍️ Favourite Authors</div>
+      <ul class="clickable-list">
+        <li><button class="list-tag" onclick="openModal('Madeline Miller','✍️','American author who breathes extraordinary new life into Greek mythology. Her novels — The Song of Achilles and Circe — are lush, emotionally devastating retellings that centre the humanity behind the myth.')"><span>Madeline Miller</span></button></li>
+        <li><button class="list-tag" onclick="openModal('RF Kuang','✍️','Rebecca F. Kuang — Chinese-American author of dark, ambitious fiction that never flinches from the violence of history. The Poppy War and Babel are landmark works of contemporary literary fantasy.')"><span>RF Kuang</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Lisa Taddeo','✍️','American journalist and author known for Three Women and Acts of Desperation. Taddeo writes about female desire, obsession, and autonomy with unflinching, almost uncomfortable precision.')"><span>Lisa Taddeo</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Tomi Adeyemi','✍️','Nigerian-American author of the Children of Blood and Bone trilogy — a vibrant West African-inspired fantasy series about magic, oppression, and resistance. A YA voice that resonates far beyond its genre.')"><span>Tomi Adeyemi</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Steve Biko','✍️','South African anti-apartheid activist and founder of the Black Consciousness Movement. His writings — collected in I Write What I Like — remain among the most powerful articulations of Black political thought ever produced.')"><span>Steve Biko</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Donna Tartt','✍️','American novelist celebrated for her meticulous, atmospheric prose. Author of The Secret History and The Goldfinch — books that unfurl slowly like obsessions, pulling readers deeper until escape is impossible.')"><span>Donna Tartt</span></button></li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <div class="section-label">📖 Favourite Books</div>
+      <ul class="clickable-list">
+        <li><button class="list-tag" onclick="openModal('I Write What I Like','📖','Steve Biko\'s collected writings on Black Consciousness, freedom, and identity. A foundational text of South African political thought — urgent, clear-eyed, and as relevant today as when first published.')"><span>I Write What I Like</span></button></li>
+        <li><button class="list-tag" onclick="openModal('The Picture of Dorian Gray','📖','Oscar Wilde\'s only novel — a Gothic tale of vanity, corruption, and the price of eternal beauty. Dorian Gray sells his soul so his portrait bears the marks of his sins. Wildly decadent, deeply moral.')"><span>The Picture of Dorian Gray</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Acts of Desperation','📖','Lisa Taddeo\'s novel following a woman consumed by a toxic, all-devouring love affair. A raw, uncomfortable examination of desire, self-destruction, and what women endure in the name of love.')"><span>Acts of Desperation</span></button></li>
+        <li><button class="list-tag" onclick="openModal('The Song of Achilles','📖','Madeline Miller\'s breathtaking retelling of the Iliad through the eyes of Patroclus — Achilles\'s companion and beloved. A devastating love story set against the backdrop of the Trojan War. Few endings hit harder.')"><span>The Song of Achilles</span></button></li>
+        <li><button class="list-tag" onclick="openModal('I Who Have Never Known Men','📖','Jacqueline Harpman\'s haunting dystopian novel about forty women and girls imprisoned underground with no memory of why. Narrated by the youngest, who has never known the world outside. Strange, devastating, unforgettable.')"><span>I Who Have Never Known Men</span></button></li>
+        <li><button class="list-tag" onclick="openModal('The Poppy War','📖','RF Kuang\'s debut — a dark fantasy epic inspired by 20th-century Chinese history, following a war orphan who discovers devastating shamanic power. Brilliant, brutal, and impossible to put down.')"><span>The Poppy War</span></button></li>
+        <li><button class="list-tag" onclick="openModal('The Secret History','📖','Donna Tartt\'s landmark dark academia novel about a group of Greek classics students at a Vermont college who commit murder — and the slow unravelling that follows. Elegant, chilling, addictive.')"><span>The Secret History</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Children of Blood and Bone','📖','Tomi Adeyemi\'s lush West African-inspired fantasy about a young girl who must bring magic back to a kingdom where it has been brutally suppressed. Epic, emotional, and richly imagined.')"><span>Children of Blood and Bone</span></button></li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <div class="section-label">🎭 Favourite Genres</div>
+      <ul class="clickable-list">
+        <li><button class="list-tag" onclick="openModal('Fantasy','🎭','Worlds built from imagination — magic, mythologies, impossible geographies. Fantasy is often where the most urgent real-world conversations about power, colonisation, and identity find their freest expression.')"><span>Fantasy</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Dark Academia','🎭','A literary aesthetic and subgenre centred on elite academic settings — ancient universities, secret societies, classical literature and art — where beauty and obsession curdle into something dangerous. Think candlelight, Latin, and dread.')"><span>Dark Academia</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Greek Mythology','🎭','The foundational stories of Western literature — gods, heroes, monsters, and mortals caught in the machinations of the divine. Modern retellings have reclaimed these myths for feminist and queer readings with extraordinary power.')"><span>Greek Mythology</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Dystopian','🎭','Fiction set in imagined futures or alternate realities defined by oppression, surveillance, and control. Dystopian fiction holds a mirror to the present — warning us of what we are building if we look away.')"><span>Dystopian</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Nonfiction','🎭','The whole wide world of true things — history, biography, science, politics, personal essay. At its best, nonfiction is as thrilling and emotionally resonant as any novel, with the added weight of being real.')"><span>Nonfiction</span></button></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TEDDY'S STATION ==================== -->
+<div id="station-teddy" class="member-station">
+  <!-- Blob Eye Tracker -->
+  <svg class="blob-tracker" id="blob-teddy" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M60,10 C88,5 112,28 110,55 C108,82 90,108 65,112 C40,116 10,95 8,68 C6,41 22,16 60,10Z"
+      fill="#FF6F00" opacity="0.75">
+      <animate attributeName="d"
+        values="M60,10 C88,5 112,28 110,55 C108,82 90,108 65,112 C40,116 10,95 8,68 C6,41 22,16 60,10Z;
+                M63,12 C91,7 114,30 112,57 C110,84 92,110 67,114 C42,118 12,97 10,70 C8,43 25,18 63,12Z;
+                M60,10 C88,5 112,28 110,55 C108,82 90,108 65,112 C40,116 10,95 8,68 C6,41 22,16 60,10Z"
+        dur="3.5s" repeatCount="indefinite"/>
+    </path>
+    <ellipse cx="45" cy="55" rx="12" ry="13" fill="white"/>
+    <ellipse cx="75" cy="55" rx="12" ry="13" fill="white"/>
+    <circle cx="45" cy="55" r="7" fill="#4A1010" id="blob-teddy-pupil-l"/>
+    <circle cx="75" cy="55" r="7" fill="#4A1010" id="blob-teddy-pupil-r"/>
+    <circle cx="47" cy="53" r="2.5" fill="white"/>
+    <circle cx="77" cy="53" r="2.5" fill="white"/>
+    <path d="M48 74 Q60 84 72 74" stroke="#4A1010" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <div class="breadcrumb">
+    <button class="back-btn" onclick="showPage('members')">← Members</button>
+  </div>
+  <div class="station-inner" style="margin-top:2rem;">
+    <div class="station-title">🌻 Teddy's Library Station</div>
+
+    <div class="section-block">
+      <div class="section-label">✍️ Favourite Authors</div>
+      <ul class="clickable-list">
+        <li><button class="list-tag" onclick="openModal('Sylvia Plath','✍️','American poet and novelist whose confessional writing changed literature forever. The Bell Jar and her Ariel poems lay bare depression, ambition, and the crushing weight of societal expectation on women with brutal, beautiful honesty.')"><span>Sylvia Plath</span></button></li>
+        <li><button class="list-tag" onclick="openModal('George Orwell','✍️','English author and essayist whose dystopian visions — 1984 and Animal Farm — remain the definitive warnings against authoritarianism. His prose is ruthlessly clear, his politics fiercely moral, and his relevance perpetually uncomfortably timely.')"><span>George Orwell</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Arthur Miller','✍️','American playwright whose works — The Crucible, Death of a Salesman — anatomise the American dream and its failures with devastating precision. Miller used the stage to confront McCarthyism, capitalism, and human complicity.')"><span>Arthur Miller</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Chimamanda Ngozi Adichie','✍️','Nigerian author and public intellectual — author of Americanah, Half of a Yellow Sun, and We Should All Be Feminists. Adichie\'s writing captures the complexity of identity, race, gender, and belonging with extraordinary elegance.')"><span>Chimamanda Ngozi Adichie</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Chinua Achebe','✍️','Nigerian novelist considered the father of African literature in English. Things Fall Apart remains one of the most important novels ever written — a dignified, devastating account of colonisation\'s destruction of Igbo life and culture.')"><span>Chinua Achebe</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Ntozake Shange','✍️','American playwright, poet, and pioneer of chorepoetry. Her landmark work for colored girls who have considered suicide / when the rainbow is enuf gave Black women\'s experiences a radically new theatrical and poetic voice.')"><span>Ntozake Shange</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Mahmoud Darwish','✍️','Palestinian poet and national icon whose lyrical, multilayered verse captures exile, longing, and the Palestinian experience with heartbreaking beauty. Considered one of the greatest Arabic poets of the 20th century.')"><span>Mahmoud Darwish</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Harper Lee','✍️','American novelist whose only major published novel — To Kill a Mockingbird — became one of the most widely read and beloved books in the English language. A moral reckoning with race and justice in the American South.')"><span>Harper Lee</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Alice Walker','✍️','American novelist, poet, and activist. Author of The Color Purple — a Pulitzer Prize-winning novel of extraordinary emotional power about Black women in the American South finding voice, agency, and love against all odds.')"><span>Alice Walker</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Njabulo Ndebele','✍️','South African author and academic, known for Fools and Other Stories and The Cry of Winnie Mandela. Ndebele\'s work centres ordinary Black South African life with quiet dignity, pushing back against the spectacular in favour of the intimate.')"><span>Njabulo Ndebele</span></button></li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <div class="section-label">📖 Favourite Books</div>
+      <ul class="clickable-list">
+        <li><button class="list-tag" onclick="openModal('The Bell Jar','📖','Sylvia Plath\'s semi-autobiographical novel following Esther Greenwood through a mental breakdown in 1950s America. A searingly honest depiction of depression, ambition, and the impossible standards placed on women — still as urgent as ever.')"><span>The Bell Jar</span></button></li>
+        <li><button class="list-tag" onclick="openModal('1984','📖','George Orwell\'s definitive dystopian novel set in a totalitarian future state run by Big Brother. Winston Smith\'s doomed rebellion against the Party introduced the world to doublethink, Newspeak, and Room 101 — concepts that have never left our vocabulary.')"><span>1984</span></button></li>
+        <li><button class="list-tag" onclick="openModal('The Crucible','📖','Arthur Miller\'s 1953 play dramatising the Salem witch trials as a pointed allegory for McCarthyism and political persecution. A searing examination of mass hysteria, moral cowardice, and the destruction wrought by institutional fear.')"><span>The Crucible</span></button></li>
+        <li><button class="list-tag" onclick="openModal('The Cry of Winnie Mandela','📖','Njabulo Ndebele\'s layered novel in which four women — wives of exiled, imprisoned, or absent men — gather to tell their stories around the myth of Penelope. A profound meditation on waiting, endurance, and Black South African womanhood.')"><span>The Cry of Winnie Mandela</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Things Fall Apart','📖','Chinua Achebe\'s groundbreaking 1958 novel following Okonkwo, an Igbo leader, as British colonialism dismantles his community and his world. One of the most translated African novels ever — an essential work of world literature.')"><span>Things Fall Apart</span></button></li>
+      </ul>
+    </div>
+
+    <div class="section-block">
+      <div class="section-label">🎭 Favourite Genres</div>
+      <ul class="clickable-list">
+        <li><button class="list-tag" onclick="openModal('Historical Fiction','🎭','Fiction set in the past that uses real historical events or periods as its backdrop. At its best, historical fiction illuminates the texture of lived experience in ways that pure history cannot — bringing the dead world breathing back to life.')"><span>Historical Fiction</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Dystopian','🎭','Fiction set in nightmarish future or alternative societies defined by oppression and control. Dystopian literature is fundamentally political — it identifies the dangers of the present by projecting them into their most extreme conclusions.')"><span>Dystopian</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Implicit Memoir','🎭','Writing that blurs the boundary between autobiography and fiction — where the personal truth of experience is filtered through literary techniques, persona, or deliberate narrative framing. The Bell Jar is a perfect example: fiction that is unmistakably memoir.')"><span>Implicit Memoir</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Magical Realism','🎭','A literary mode in which magical or fantastical elements are woven seamlessly into realistic settings and treated as ordinary. Pioneered by Latin American writers like García Márquez, it has become a global tradition for exploring political and social realities.')"><span>Magical Realism</span></button></li>
+        <li><button class="list-tag" onclick="openModal('Choreopoetry','🎭','A genre pioneered by Ntozake Shange combining poetry, music, dance, and theatre into a unified, embodied form. Her for colored girls... is the defining work of chorepoetry — a mode that insists the body itself is a site of storytelling and political resistance.')"><span>Choreopoetry</span></button></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== AMO'S STATION (YET TO SUBMIT) ==================== -->
+<div id="station-amo" class="member-station">
+  <div class="breadcrumb">
+    <button class="back-btn" onclick="showPage('members')" style="color:#C2185B;background:rgba(255,255,255,0.7);border-color:rgba(255,20,147,0.3);">← Members</button>
+  </div>
+  <div class="station-inner">
+    <div class="yet-submit">
+      <!-- Sleeping cartoon -->
+      <div style="font-size:6rem;animation:snooze 3s ease-in-out infinite;display:inline-block;">😴</div>
+      <br>
+      <svg width="200" height="80" viewBox="0 0 200 80" style="display:block;margin:0 auto;">
+        <!-- Speech bubble z's -->
+        <ellipse cx="90" cy="50" rx="35" ry="20" fill="white" opacity="0.8"/>
+        <text x="90" y="56" text-anchor="middle" font-family="Fredoka One,cursive" font-size="18" fill="#FF69B4">z z z</text>
+        <!-- Small bubble trail -->
+        <circle cx="58" cy="60" r="6" fill="white" opacity="0.6"/>
+        <circle cx="45" cy="70" r="4" fill="white" opacity="0.4"/>
+      </svg>
+      <div class="yet-title" style="color:#C2185B;">⭐ Amo's Station</div>
+      <p style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:#C2185B;opacity:0.85;">
+        Yet to submit... 📭
+      </p>
+      <p style="font-family:'Nunito',sans-serif;color:#FF69B4;margin-top:0.5rem;">
+        Amo is currently napping on their reading list. Check back soon! 💕
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ZUKI'S STATION (YET TO SUBMIT) ==================== -->
+<div id="station-zuki" class="member-station">
+  <div class="breadcrumb">
+    <button class="back-btn" onclick="showPage('members')" style="color:white;background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.4);">← Members</button>
+  </div>
+  <div class="station-inner">
+    <div class="yet-submit">
+      <!-- Cute sleeping moon -->
+      <div style="font-size:5rem;animation:snooze 4s ease-in-out infinite;display:inline-block;">🌙</div>
+      <div style="font-size:2rem;animation:zzFloat 2s ease-in-out infinite;letter-spacing:8px;">💤</div>
+      <svg width="200" height="70" viewBox="0 0 200 70" style="display:block;margin:0 auto -1rem;">
+        <path d="M80 35 Q100 15 120 35 L118 55 Q100 65 82 55Z" fill="white" opacity="0.7"/>
+        <text x="100" y="48" text-anchor="middle" font-family="Fredoka One,cursive" font-size="14" fill="#7B1FA2">z z z</text>
+      </svg>
+      <div class="yet-title" style="color:white;text-shadow:2px 2px 0 rgba(0,0,0,0.15);">🌙 Zuki's Station</div>
+      <p style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:rgba(255,255,255,0.9);">
+        Yet to submit... 📭
+      </p>
+      <p style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,0.8);margin-top:0.5rem;">
+        Zuki is dreaming of their reading list. Watch this space! 🌸
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL ==================== -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-emoji" id="modalEmoji">📚</div>
+    <div class="modal-title" id="modalTitle">Title</div>
+    <div class="modal-desc" id="modalDesc">Description goes here.</div>
+  </div>
+</div>
+
+<script>
+  // ===== PAGE NAVIGATION =====
+  const allPages = ['home', 'monthly', 'members'];
+  const allStations = ['ona', 'mpumi', 'teddy', 'amo', 'zuki'];
+
+  function showPage(id) {
+    // Hide all pages
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.member-station').forEach(s => s.classList.remove('active'));
+
+    if (allPages.includes(id)) {
+      document.getElementById(id).classList.add('active');
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function showMember(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.member-station').forEach(s => s.classList.remove('active'));
+    document.getElementById('station-' + name).classList.add('active');
+    window.scrollTo(0, 0);
+
+    // Trigger confetti for Ona, Mpumi, Teddy
+    if (['ona', 'mpumi', 'teddy'].includes(name)) {
+      launchConfetti();
+    }
+  }
+
+  // ===== MONTHLY READING =====
+  function showMonthlyMsg() {
+    const sel = document.getElementById('monthSelect');
+    const msg = document.getElementById('ppgMessage');
+    if (sel.value) {
+      msg.style.display = 'block';
+      msg.style.animation = 'popIn 0.4s cubic-bezier(0.68,-0.55,0.27,1.55)';
+    } else {
+      msg.style.display = 'none';
+    }
+  }
+
+  // ===== MODAL =====
+  function openModal(title, emoji, desc) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalEmoji').textContent = emoji;
+    document.getElementById('modalDesc').textContent = desc;
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  // ===== BLOB EYE TRACKING =====
+  function setupBlobTracker(blobId, pupilLId, pupilRId) {
+    const station = document.getElementById('station-' + blobId.replace('blob-', ''));
+    if (!station) return;
+
+    function movePupils(x, y) {
+      const svg = document.getElementById(blobId);
+      if (!svg) return;
+      const rect = svg.getBoundingClientRect();
+
+      const centers = [
+        { x: rect.left + rect.width * 0.375, y: rect.top + rect.height * 0.458 },
+        { x: rect.left + rect.width * 0.625, y: rect.top + rect.height * 0.458 }
+      ];
+
+      const pupils = [
+        document.getElementById(pupilLId),
+        document.getElementById(pupilRId)
+      ];
+
+      centers.forEach((center, i) => {
+        const dx = x - center.x;
+        const dy = y - center.y;
+        const angle = Math.atan2(dy, dx);
+        const dist = Math.min(Math.sqrt(dx*dx + dy*dy), 50);
+        const px = Math.cos(angle) * dist / 50 * 4;
+        const py = Math.sin(angle) * dist / 50 * 4;
+        if (pupils[i]) {
+          pupils[i].setAttribute('transform', `translate(${px}, ${py})`);
+        }
+      });
+    }
+
+    station.addEventListener('mousemove', (e) => {
+      movePupils(e.clientX, e.clientY);
+    });
+
+    station.addEventListener('touchmove', (e) => {
+      const t = e.touches[0];
+      movePupils(t.clientX, t.clientY);
+    }, { passive: true });
+  }
+
+  // ===== WELCOME W EYE TRACKING =====
+  function setupWelcomeEyes() {
+    const homePage = document.getElementById('home');
+    homePage.addEventListener('mousemove', (e) => {
+      trackEye('eyeL', 'pupilL', e.clientX, e.clientY);
+      trackEye('eyeR', 'pupilR', e.clientX, e.clientY);
+    });
+    homePage.addEventListener('touchmove', (e) => {
+      const t = e.touches[0];
+      trackEye('eyeL', 'pupilL', t.clientX, t.clientY);
+      trackEye('eyeR', 'pupilR', t.clientX, t.clientY);
+    }, { passive: true });
+  }
+
+  function trackEye(eyeId, pupilId, mx, my) {
+    const eye = document.getElementById(eyeId);
+    const pupil = document.getElementById(pupilId);
+    if (!eye || !pupil) return;
+
+    const rect = eye.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = mx - cx;
+    const dy = my - cy;
+    const angle = Math.atan2(dy, dx);
+    const maxMove = rect.width * 0.2;
+    const px = Math.cos(angle) * maxMove;
+    const py = Math.sin(angle) * maxMove;
+    pupil.style.transform = `translate(${px}px, ${py}px)`;
+  }
+
+  // ===== FLOATING BUBBLES =====
+  function createBubbles() {
+    const bg = document.getElementById('bubblesBg');
+    for (let i = 0; i < 15; i++) {
+      const b = document.createElement('div');
+      b.classList.add('bubble');
+      const size = Math.random() * 60 + 20;
+      b.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        left: ${Math.random() * 100}%;
+        animation-duration: ${Math.random() * 10 + 8}s;
+        animation-delay: ${Math.random() * 10}s;
+      `;
+      bg.appendChild(b);
+    }
+  }
+
+  // ===== STARS =====
+  function createStars(containerId, count = 20) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const emojis = ['✨','⭐','🌟','💫','🌸','🌺','💕','🎀'];
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('span');
+      s.classList.add('star-item');
+      s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      s.style.cssText = `
+        left: ${Math.random() * 95}%;
+        top: ${Math.random() * 95}%;
+        animation-delay: ${Math.random() * 3}s;
+        animation-duration: ${Math.random() * 2 + 2}s;
+        font-size: ${Math.random() * 1 + 0.7}rem;
+      `;
+      container.appendChild(s);
+    }
+  }
+
+  // ===== CONFETTI =====
+  function launchConfetti() {
+    const colors = ['#FF69B4','#FFD700','#FF6BAE','#98FB98','#87CEEB','#FF1493','#FFF176'];
+    for (let i = 0; i < 40; i++) {
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.classList.add('confetti-piece');
+        c.style.cssText = `
+          left: ${Math.random() * 100}vw;
+          background: ${colors[Math.floor(Math.random() * colors.length)]};
+          border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+          width: ${Math.random() * 8 + 6}px;
+          height: ${Math.random() * 8 + 6}px;
+          animation-duration: ${Math.random() * 1.5 + 1}s;
+        `;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3000);
+      }, i * 50);
+    }
+  }
+
+  // ===== INIT =====
+  window.addEventListener('DOMContentLoaded', () => {
+    createBubbles();
+    createStars('homeStars', 25);
+    createStars('monthlyStars', 20);
+    createStars('membersStars', 20);
+    setupWelcomeEyes();
+    setupBlobTracker('blob-ona', 'blob-ona-pupil-l', 'blob-ona-pupil-r');
+    setupBlobTracker('blob-mpumi', 'blob-mpumi-pupil-l', 'blob-mpumi-pupil-r');
+    setupBlobTracker('blob-teddy', 'blob-teddy-pupil-l', 'blob-teddy-pupil-r');
+  });
+
+  // Keyboard close modal
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+</body>
+</html>
